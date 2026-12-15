@@ -132,8 +132,14 @@
     const appReadsMouse = term.modes.mouseTrackingMode !== 'none'
     if (!e.ctrlKey && !e.altKey && settings.terminalRightClickActs && !appReadsMouse) {
       e.preventDefault()
-      if (term.hasSelection()) copy()
-      else paste()
+      if (term.hasSelection()) {
+        copy()
+        // The selection was the sign that it copied and the guard against copying
+        // the same text twice: drop it, as terminals that copy on right click do.
+        term.clearSelection()
+      } else {
+        paste()
+      }
       return
     }
     e.preventDefault()
