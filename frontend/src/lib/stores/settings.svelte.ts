@@ -205,6 +205,7 @@ interface SettingsData extends StoredPerf {
   terminalScrollback: TerminalScrollback
   terminalPrompt: boolean
   terminalAbbrev: boolean
+  terminalRightClickActs: boolean
   monoFont: MonoFont
   systemMonoFont: string
   dockSize: DockSize
@@ -260,6 +261,7 @@ const defaults: SettingsData = {
   terminalScrollback: DEFAULT_SCROLLBACK,
   terminalPrompt: true,
   terminalAbbrev: true,
+  terminalRightClickActs: true,
   monoFont: 'jetbrains',
   systemMonoFont: '',
   dockSize: 'medium',
@@ -425,6 +427,14 @@ class Settings {
   }
   get terminalPrompt() {
     return this.#data.terminalPrompt !== false
+  }
+  /**
+   * Whether a right click in the terminal acts at once — copy a selection,
+   * else paste — instead of opening the menu. Ctrl or Alt opens the menu in
+   * either case, as does a program that reads the mouse itself (tmux, vim).
+   */
+  get terminalRightClickActs() {
+    return this.#data.terminalRightClickActs !== false
   }
   get terminalGpu() {
     return this.#data.terminalGpu === true

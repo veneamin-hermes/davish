@@ -125,6 +125,17 @@
 
   function openMenu(e: MouseEvent) {
     if (isMac || !term) return
+    // With the setting on (the default), a plain right click acts: it copies the
+    // selection, or pastes when nothing is selected, as mintty and PuTTY do. The
+    // menu stays on Ctrl or Alt, and opens as before where a program reads the
+    // mouse itself (tmux, vim, mc): there the right click is the program's.
+    const appReadsMouse = term.modes.mouseTrackingMode !== 'none'
+    if (!e.ctrlKey && !e.altKey && settings.terminalRightClickActs && !appReadsMouse) {
+      e.preventDefault()
+      if (term.hasSelection()) copy()
+      else paste()
+      return
+    }
     e.preventDefault()
     menu = { x: e.clientX, y: e.clientY, selection: term.hasSelection() }
   }
